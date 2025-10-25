@@ -1,20 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-error InsufficientCollateral();
-error InvalidAmount();
-error InsufficientDebt();
-error PositionNotLiquidatable();
-error BelowMinimumHealth();
-error NoDebtToRepay();
-error ZeroAddress();
-error PriceCannotBeZero();
-error UnauthorizedCaller();
-error InvalidLiquidationThreshold();
-error DustAmount();
-error MustRepayExactAmount();
-error OraclePriceInvalid();
-
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "./interfaces/AggregatorV3Interface.sol";
@@ -56,6 +42,20 @@ contract VaultManager is ReentrancyGuard {
     address public immutable collateralToken; // WETH/ETH
     AggregatorV3Interface public immutable ethUsdPriceFeed;
     AggregatorV3Interface public immutable usdtUsdPriceFeed;
+
+    error InsufficientCollateral();
+    error InvalidAmount();
+    error InsufficientDebt();
+    error PositionNotLiquidatable();
+    error BelowMinimumHealth();
+    error NoDebtToRepay();
+    error ZeroAddress();
+    error PriceCannotBeZero();
+    error UnauthorizedCaller();
+    error InvalidLiquidationThreshold();
+    error DustAmount();
+    error MustRepayExactAmount();
+    error OraclePriceInvalid();
     
     event Deposited(address indexed user, address indexed token, uint256 amount);
     event Borrowed(address indexed user, uint256 amount, uint256 timestamp);
